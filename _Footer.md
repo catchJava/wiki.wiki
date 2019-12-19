@@ -1,4 +1,4 @@
-__folder test__
+__footer test__
 
 - foo
 - bar
