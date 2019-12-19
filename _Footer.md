@@ -1,1 +1,5 @@
-folder test
+__folder test__
+
+- foo
+- bar
+- baz
