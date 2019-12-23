@@ -30,3 +30,9 @@
 10. 템플릿메서드 - 김일환
 11. 커맨드 - 박대섭
 12. 추상팩토리 - 박대섭
+
+## 나중
+이펙티브 자바
+롬복 제대로 알기
+자바 어노테이션
+https://www.inflearn.com/course/the-java-code-manipulation#curriculum
