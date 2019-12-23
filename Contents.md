@@ -1,5 +1,5 @@
 ## 기본
-1. [OOP 기본](https://github.com/catchJava/wiki/wiki/Contents-::-OOP-%EA%B8%B0%EB%B3%B8) - 박대섭
+1. [OOP 훑어보기](https://github.com/catchJava/wiki/wiki/Contents-::-OOP-%EA%B8%B0%EB%B3%B8) - 박대섭
 1. 자바의 인터페이스와 추상클래스의 차이 - 박대섭
 1. 자바 메모리구조 - 김남희
 1. 클래스, 객체, 인스턴스의 차이 - 안병욱
