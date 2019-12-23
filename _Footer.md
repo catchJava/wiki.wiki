@@ -1,5 +1,1 @@
-__footer test__
-
-- foo
-- bar
-- baz
+__Copyrightⓒ2019 STUnitas All rights reserved.__
