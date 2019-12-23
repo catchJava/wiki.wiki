@@ -25,3 +25,4 @@ Object-Oriented Programming을 한글로 번역한 것이다. 이를 분리해�
 
 ## 객체는 무엇인가요?
 
+
