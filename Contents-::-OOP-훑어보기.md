@@ -21,8 +21,27 @@ Object-Oriented Programming을 한글로 번역한 것이다. 이를 분리해�
 
 # 객체와 클래스, 인스턴스
 
-이 세가지 단어들은 객체 지향 프로그래밍에서 매우 밀접한 관계를 갖고 있으며, 서로의 태생은 같다고 볼 수 있다. 사람과 비교하면 쌍둥이 같은 사이다.
+* 객체(Object)란?  
+  * 소프트웨어 세계에 구현할 대상
 
-## 객체는 무엇인가요?
+* 인스턴스(Instance) 란?  
+  * 설계도를 바탕으로 소프트웨어 세계에 구현된 구체적인 실체 
 
+* 클래스(Class) 란?  
+  * 객체를 만들어 내기 위한 설계도
+
+<pre><code>
+public class Animal {
+  ...
+}
+
+public class Main {
+  public static void main(String[] args) {
+    Animal cat, dog;
+
+    cat = new Animal();
+    dog = new Animal();
+  }
+}
+</code></pre>
 
