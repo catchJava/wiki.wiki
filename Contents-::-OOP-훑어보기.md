@@ -79,4 +79,5 @@ C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여
 ### 추가로 공부해볼만 한 것들
 Interface  
 Package  
-getter, setter  
+Getter, Setter
+Solid
