@@ -66,6 +66,29 @@ Animal이라는 클래스를 정의할 때, 동물과 관련된 데이터들과 
 Java에서는 다중 상속을 허용하지 않고 단일 상속으로 하나의 책임을 가지되 Interface라는 것으로 여러 기능을 구현하고 확장할 수 있도록 하였다.  
 C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여기서 Java가 C++보다 OOP 철학에 가깝다는 근거로 자주 언급된다.
 
+<pre><code>
+public class Animal {
+  String name;
+  int legs;
+  String getInfo() {
+    return name + ", " + legs;
+  }
+}
+
+public class Cat extends Animal {
+ .....
+}
+
+public class Chicken extends Animal {
+  int wings;
+
+  @Override
+  String getInfo() {
+    return name + ", " + legs + " legs, " + wings + " wings";
+  }
+}
+</code></pre>
+
 # 다형성
 하나의 변수명, 함수명 등이 상황에 따라 다른 의미로 해석될 수 있는 것이다.
 즉, 오버라이딩(Overriding), 오버로딩(Overloading)이 가능하다는 얘기다.
