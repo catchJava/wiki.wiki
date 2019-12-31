@@ -67,24 +67,35 @@ Java에서는 다중 상속을 허용하지 않고 단일 상속으로 하나의
 C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여기서 Java가 C++보다 OOP 철학에 가깝다는 근거로 자주 언급된다.
 
 <pre><code>
+//Animal.java
 public class Animal {
-  String name;
-  int legs;
-  String getInfo() {
-    return name + ", " + legs;
-  }
+    String name;
+    boolean isHideToenail;
+
+    String getInfo() {
+        return name + ", " + isHideToenail;
+    }
 }
 
+//Cat.java
 public class Cat extends Animal {
- .....
+    public Cat(){
+        name = "고양이";
+        isHideToenail = true;
+    }
 }
 
-public class Chicken extends Animal {
-  int wings;
+//Dog.java
+public class Dog extends Animal {
+  public Dog(){
+        name = "개";
+        isHideToenail = true;
+    }
 
+  //SOLID 원칙에 위배
   @Override
   String getInfo() {
-    return name + ", " + legs + " legs, " + wings + " wings";
+    return name + ", " + legs + " legs";
   }
 }
 </code></pre>
