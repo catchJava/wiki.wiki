@@ -89,13 +89,13 @@ public class Cat extends Animal {
 public class Dog extends Animal {
   public Dog(){
         name = "개";
-        isHideToenail = true;
+        isHideToenail = false;
     }
 
   //SOLID 원칙에 위배
   @Override
   String getInfo() {
-    return name + ", " + legs + " legs";
+    return name + ", isHideToenail : " + isHideToenail;
   }
 }
 </code></pre>
