@@ -92,7 +92,7 @@ public class Dog extends Animal {
         isHideToenail = false;
     }
 
-  //SOLID 원칙에 위배
+  //SOLID 원칙 LSP 확인 필요(Liskov substitution principle)
   @Override
   String getInfo() {
     return name + ", isHideToenail : " + isHideToenail;
