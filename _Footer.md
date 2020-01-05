@@ -1,1 +1,1 @@
-__Copyrightⓒ2019 STUnitas All rights reserved.__
+__Copyrightⓒ2019 CatchJava All rights reserved.__
