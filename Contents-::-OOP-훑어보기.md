@@ -98,10 +98,10 @@ C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여
 //Animal.java
 public class Animal {
     public String name;
-    public boolean isHideToenail;
+    public String behavior;
 
     public String getInfo() {
-        return name + ", " + isHideToenail;
+        return name + " , 좌우명: " + behavior;
     }
 }
 
@@ -109,7 +109,7 @@ public class Animal {
 public class Cat extends Animal {
     public Cat(){
         name = "고양이";
-        isHideToenail = true;
+        behavior= "꼭대기를 올라가자!";
     }
 }
 
@@ -117,13 +117,13 @@ public class Cat extends Animal {
 public class Dog extends Animal {
     public Dog(){
         name = "개";
-        isHideToenail = false;
+        behavior= "꼬리를 흔들자!";
     }
 
     //SOLID 원칙 LSP(Liskov substitution principle) 위배
     @Override
     String getInfo() {
-        return name + ", isHideToenail : " + isHideToenail;
+        return name + ", 사랑 받기 위한 행동: " + behavior;
   }
 }
 
