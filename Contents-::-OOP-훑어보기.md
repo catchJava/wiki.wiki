@@ -115,15 +115,25 @@ public class Cat extends Animal {
 
 //Dog.java
 public class Dog extends Animal {
-  public Dog(){
+    public Dog(){
         name = "개";
         isHideToenail = false;
     }
 
-  //SOLID 원칙 LSP(Liskov substitution principle) 위배
-  @Override
-  String getInfo() {
-    return name + ", isHideToenail : " + isHideToenail;
+    //SOLID 원칙 LSP(Liskov substitution principle) 위배
+    @Override
+    String getInfo() {
+        return name + ", isHideToenail : " + isHideToenail;
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Cat cat = new Cat();
+        cat.getInfo();
+
+        Dog dog = new Dog();
+        dog.getInfo();
   }
 }
 </code></pre>
