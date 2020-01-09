@@ -45,23 +45,51 @@ public class Main {
 }
 </code></pre>
 
-# 추상화
+# 추상화(Abstraciton)
 공통의 속성이나 기능을 묶어 이름을 붙이는 것  
 객체 지향적 관점에서 클래스를 정의하는 것을 바로 추상화라고 정의할 수 있다.
 위 예제와 같이 고양이와 개가 있을 때 우리는 이것들을 각각의 객체라 하며 이 객체들을 하나로 묶으려 할 때,
 동물 또는 생물이라는 어떤 추상적인 객체로 크게 정의한다고 하면, 이때 동물 또는 생물이라고 묶는 것을 추상화라고 한다.
 
-# 캡슐화
-목적 : 코드를 재수정 없이 재활용하는 것이다.
-프로그램 코드에서 변수와 함수를 재활용하기에는 분산되어 있기 때문에 재활용이 어려웠으나 캡슐화를 통해 관련된 기능과 특성을 한 곳에 모으고 분류하기 때문에 재활용이 원활해졌다.
+# 캡슐화(Encapsulation)
+캡슐화 : 클래스 필드는 관련 메소드와 함께 묶여 있다는 개념. 필드가 직접적으로 조작 되지 않도록 하는 것
+> 데이터 구조와 데이터를 다루는 방법을 결함시켜 묶는 것.
 
-클래스를 배운 분들은 이미 캡슐화를 경험해보았다.
-Animal이라는 클래스를 정의할 때, 동물과 관련된 데이터들과 코드를 그 안에 정의한다. 동물에 속하지 않는 가구의 옷장 등과 같은 데이터는 Animal이 아닌 다른 클래스에 속해야 한다.이것이 바로 캡슐화이다.
+은닉화 : 다른 컴포넌트(클래스, 인스턴스 등)로 부터 내가 가진 정보를 숨기는 것이다.
+ex) private 접근자
 
-캡슐화하는 방법은 다음과 같이 정리할 수 있다.  
-하나의 클래스 안에 필드들과 메소드들을 정의한다. 단, 이들은 클래스의 특성과 관련되어야 한다.
+캡슐화는 은닉화 - private 접근자를 사용하여 필드를 숨긴뒤, 메소드를 통해서만 해당 필드에 접근하도록 함으로써 달성 가능 
 
-# 상속
+<pre><code>
+//캡슐화 해보세요.
+public class Animal {
+    public String name;
+}
+
+//캡슐화 해봤어요.
+public class Animal {
+    private String name;
+
+    public String setName(String name) {
+        this.name = name;
+    }
+}
+
+//좀 더 캡슐화를 해봤어요.
+public class Animal {
+    private String type;
+
+    public String setName(String name) {
+        setName(name, "");
+    }
+
+    public String setName(String name, String type) {
+        this.type = name + type;
+    }
+}
+</code></pre>
+
+# 상속(Inheritance)
 부모클래스의 속성과 기능을 그대로 이어받아 사용할 수 있게하고 기능의 일부분을 변경해야 할 경우 상속받은 자식클래스에서 해당 기능만 다시 수정(정의)하여 사용할 수 있게 하는 것이다.  
 Java에서는 다중 상속을 허용하지 않고 단일 상속으로 하나의 책임을 가지되 Interface라는 것으로 여러 기능을 구현하고 확장할 수 있도록 하였다.  
 C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여기서 Java가 C++보다 OOP 철학에 가깝다는 근거로 자주 언급된다.
@@ -69,10 +97,10 @@ C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여
 <pre><code>
 //Animal.java
 public class Animal {
-    String name;
-    boolean isHideToenail;
+    public String name;
+    public boolean isHideToenail;
 
-    String getInfo() {
+    public String getInfo() {
         return name + ", " + isHideToenail;
     }
 }
@@ -92,7 +120,7 @@ public class Dog extends Animal {
         isHideToenail = false;
     }
 
-  //SOLID 원칙 LSP 확인 필요(Liskov substitution principle)
+  //SOLID 원칙 LSP(Liskov substitution principle) 위배
   @Override
   String getInfo() {
     return name + ", isHideToenail : " + isHideToenail;
@@ -100,7 +128,7 @@ public class Dog extends Animal {
 }
 </code></pre>
 
-# 다형성
+# 다형성(Polymorphism)
 하나의 변수명, 함수명 등이 상황에 따라 다른 의미로 해석될 수 있는 것이다.
 즉, 오버라이딩(Overriding), 오버로딩(Overloading)이 가능하다는 얘기다.
 오버라이딩 : 부모클래스의 메서드와 같은 이름, 매개변수를 재정의 하는것.
