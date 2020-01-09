@@ -30,7 +30,7 @@ Object-Oriented Programming을 한글로 번역한 것이다. 이를 분리해�
 * 클래스(Class) 란?  
   * 객체를 만들어 내기 위한 설계도
 
-<pre><code>
+~~~java
 public class Animal {
   ...
 }
@@ -43,7 +43,7 @@ public class Main {
     dog = new Animal();
   }
 }
-</code></pre>
+~~~
 
 # 추상화(Abstraciton)
 공통의 속성이나 기능을 묶어 이름을 붙이는 것  
@@ -60,7 +60,7 @@ ex) private 접근자
 
 캡슐화는 은닉화 - private 접근자를 사용하여 필드를 숨긴뒤, 메소드를 통해서만 해당 필드에 접근하도록 함으로써 달성 가능 
 
-<pre><code>
+~~~java
 //캡슐화 해보세요.
 public class Animal {
     public String name;
@@ -87,14 +87,14 @@ public class Animal {
         this.type = name + type;
     }
 }
-</code></pre>
+~~~
 
 # 상속(Inheritance)
 부모클래스의 속성과 기능을 그대로 이어받아 사용할 수 있게하고 기능의 일부분을 변경해야 할 경우 상속받은 자식클래스에서 해당 기능만 다시 수정(정의)하여 사용할 수 있게 하는 것이다.  
 Java에서는 다중 상속을 허용하지 않고 단일 상속으로 하나의 책임을 가지되 Interface라는 것으로 여러 기능을 구현하고 확장할 수 있도록 하였다.  
 C++에서는 Interface가 없고 그냥 class로 쓴다. virtual로 수습 - 여기서 Java가 C++보다 OOP 철학에 가깝다는 근거로 자주 언급된다.
 
-<pre><code>
+~~~java
 //Animal.java
 public class Animal {
     public String name;
@@ -136,7 +136,7 @@ public class Main {
         dog.getInfo();
   }
 }
-</code></pre>
+~~~
 
 # 다형성(Polymorphism)
 하나의 변수명, 함수명 등이 상황에 따라 다른 의미로 해석될 수 있는 것이다.
