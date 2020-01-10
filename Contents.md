@@ -1,6 +1,6 @@
 ## 기본
 1. [OOP 훑어보기](https://github.com/catchJava/wiki/wiki/Contents-::-OOP-%ED%9B%91%EC%96%B4%EB%B3%B4%EA%B8%B0) - 박대섭
-1. 자바의 인터페이스와 추상클래스의 차이 - 박대섭
+1. [자바의 인터페이스와 추상 클래스의 차이](https://github.com/catchJava/wiki/wiki/%EC%9E%90%EB%B0%94%EC%9D%98-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4) - 박대섭
 1. 자바 메모리구조 - 김남희
 1. 클래스, 객체, 인스턴스의 차이 - 안병욱
 1. 자바 변수(메모리 구조와 더불어, 프리미티브 타입과 레퍼런스 타입의 차이) Wrapper class - 김남희
