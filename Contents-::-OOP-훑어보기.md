@@ -75,7 +75,7 @@ public class Animal {
     }
 }
 
-//좀 더 캡슐화를 해봤어요.
+//고수의 느낌으로 캡슐화를 해봤어요.
 public class Animal {
     private String type;
 
