@@ -21,7 +21,7 @@
 1. [SOLID](https://github.com/catchJava/wiki/wiki/SOLID) - 박기성
 1. [싱글톤](https://blog.naver.com/snt2525/221765171907) - 김남희
 1. [팩토리 메서드](https://blog.naver.com/snt2525/221641957063) - 김남희
-1. 스트래티지 - 안병욱
+1. [스트래티지](https://github.com/catchJava/wiki/wiki/%EC%8A%A4%ED%8A%B8%EB%9E%98%ED%8B%B0%EC%A7%80-%ED%8C%A8%ED%84%B4) - 안병욱
 1. 어댑터 - 안병욱
 1. 프록시 - 김남희
 1. 생산자-소비자 - 김남희
