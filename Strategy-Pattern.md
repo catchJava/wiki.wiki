@@ -96,28 +96,6 @@ public class Fieri extends Poketmon {
     * 만약 공격또는 회피 방식에 문제가 있거나 새로운 방식으로 수정하려면 모든 중복 코드를 일관성있게 변경해야만 한다.
 
 1. 이미 생성된 포켓몬이 진화를 해서 같은 attack() 이어도 다른 기술이 나와야 한다면?
-~~~java
-public class Pikachu extends Poketmon {
-
-    @Override
-    public void attack(){
-        switch (getEvolution()){
-            case 0:
-                System.out.println("십만볼트!!!");
-                break;
-            case 1:
-                System.out.println("백만볼트!!!");
-            case 2:
-                System.out.println("천만볼트!!!");
-        }
-    }
-
-    @Override
-    public void defense() {
-        System.out.println("고속이동!!!");
-    }
-}
-~~~
 
 ### 해결방법
 * 문제를 해결하기 위해서는 무엇이 변화되었는지 찾은 후에 이를 클래스로 캡슐화해야 한다.
