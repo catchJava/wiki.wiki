@@ -3,6 +3,8 @@
     1. [정의](https://github.com/catchJava/wiki/wiki/Strategy-Pattern/_edit#%EC%A0%95%EC%9D%98)
     2. [역활](https://github.com/catchJava/wiki/wiki/Strategy-Pattern/_edit#%EA%B0%81%EA%B0%81%EC%9D%98-%EC%97%AD%ED%99%9C%EC%9D%B4-%EC%88%98%ED%96%89%ED%95%98%EB%8A%94-%EC%9E%91%EC%97%85)
     3. [참고](https://github.com/catchJava/wiki/wiki/Strategy-Pattern/_edit#%EA%B0%81%EA%B0%81%EC%9D%98-%EC%97%AD%ED%99%9C%EC%9D%B4-%EC%88%98%ED%96%89%ED%95%98%EB%8A%94-%EC%9E%91%EC%97%85)
+    4. [문제점]()
+    5. [해결책]()
 
 
 
