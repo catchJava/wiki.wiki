@@ -86,20 +86,6 @@ public class Fieri extends Poketmon {
     }
 }
 ~~~
-~~~java
-public class MrWei extends Poketmon {
-
-    @Override
-    public void attack(){
-        System.out.println("덩쿨채찍!!!");
-    }
-
-    @Override
-    public void defense() {
-        System.out.println("고속이동!!!");
-    }
-}
-~~~
 
 * 문제점
 1. 기존 포켓몬의 공격을 수정하는 경우
@@ -107,8 +93,7 @@ public class MrWei extends Poketmon {
     * 또한 포켓몬들의 defense() 메서드의 내용이 중복된다. 이런 중복 상황은 많은 문제를 야기하는 원인이 된다.
     * 만약 공격또는 회피 방식에 문제가 있거나 새로운 방식으로 수정하려면 모든 중복 코드를 일관성있게 변경해야만 한다.
 
-1. 만약 포켓몬이 진화를 해서 기존의 공격(attack) 또는 방어(defense)을 추가/수정하는 경우
-    * 신규 포켓몬의 추가는 쉽다. 그러나 기존 포켓몬을 수정하는 것은 매우 어려움.
+1. 이미 생성된 포켓몬이 진화를 해서 같은 attack() 이어도 다른 기술이 나와야 한다면?
 ~~~java
 public class Pikachu extends Poketmon {
 
@@ -132,8 +117,115 @@ public class Pikachu extends Poketmon {
 }
 ~~~
 
+### 해결방법
+* 문제를 해결하기 위해서는 무엇이 변화되었는지 찾은 후에 이를 클래스로 캡슐화해야 한다.
+     * 예제에서 변화되면서 문제를 발생시키는 요인은 포켓몬의 공격 방식의 변화 이다.
+     * 이를 캡슐화하려면 외부에서 구체적인 방어 방식과 공격 방식을 담은 구체적인 클래스들을 은닉해야 한다.
+     * 공격과 방어를 위한 인터페이스를 각각 만들고 이들을 실제 실현한 클래스를 만들어야 한다.
+![구조예시](https://gmlwjd9405.github.io/images/design-pattern-strategy/strategy-solution.png)
+
+* 포켓몬 클래스가 방어 기능과 공격 기능을 이용하는 클라이언트 역할을 수행
+* 구체적인 방어, 공격 방식이 DefenseStrategy와 AttackStrategy 인터페이스에 의해 캡슐화되어 있다.
+* 이 인터페이스들이 일종의 방화벽 역할을 수행해 Poketmon 클래스의 변경을 차단해준다.
+* 스트래티지 패턴을 이용하면 새로운 기능의 추가가 기존의 코드에 영향을 미치지 못하게 하므로 OCP를 만족 하는 설계가 된다.
+* 이렇게 변경된 새로운 구조에서는 외부에서 로봇 객체의 이동, 공격 방식을 임의대로 바꾸도록 해주는 setter 메서드가 필요하다.
+     * setDefenseStrategy, setAttackStrategy
+     * 이렇게 변경이 가능한 이유는 상속 대신 ‘집약 관계’를 이용했기 때문이다.
+     * 집약관계란
+          * 한 클래스가 다른 클래스를 포함하는 관계. '전체'와 '부분'의 관계이며, '전체'에 해당하는 클래스를 빈 마름모 화살표로 가리켜서 표시한다. 부분에 해당하는 객체를 다른 객체와 공유할 수 있는 경우에 집약 관계로 나타낸다. 이때, 전체 객체가 메모리에서 사라진다 해도 부분 객체는 사라지지 않는다
+~~~java
+public abstract class Poketmon {
+
+    private String name;
+    private int evolution;
+
+    private AttackStrategy attackStrategy;
+    private DefenseStrategy defenseStrategy;
+
+    public AttackStrategy getAttackStrategy() {
+        return attackStrategy;
+    }
+
+    public void setAttackStrategy(AttackStrategy attackStrategy) {
+        this.attackStrategy = attackStrategy;
+    }
+
+    public DefenseStrategy getDefenseStrategy() {
+        return defenseStrategy;
+    }
+
+    public void setDefenseStrategy(DefenseStrategy defenseStrategy) {
+        this.defenseStrategy = defenseStrategy;
+    }
+
+    public int getEvolution() {
+        return evolution;
+    }
+
+    public void setEvolution(int evolution) {
+        this.evolution = evolution;
+    }
+
+    //동작부
+    public void attack(){
+        attackStrategy.attack();
+    }
+    public void defense(){
+        defenseStrategy.defense();
+    }
+}
+
+~~~
+~~~java
+public interface AttackStrategy {
+    void attack();
+}
+~~~
+~~~java
+public class HTVoltsAttack implements AttackStrategy {
+    @Override
+    public void attack() {
+        System.out.println("십만볼트!!!!!");
+    }
+}
+~~~
+~~~java
+public class MillionVoltsAttack implements AttackStrategy {
+    @Override
+    public void attack() {
+        System.out.println("백만볼트!!!!!");
+    }
+}
+~~~
+~~~java
+public class PoketmonMain {
+    public static void main(String[] args) {
+
+        //사전작업
+        PoketmonFactory poketmonFactory = PoketmonFactory.getInstance();
+        AttackStrategy htVoltsAttack = new HTVoltsAttack();
+        AttackStrategy millionVoltsAttack = new MillionVoltsAttack();
+        DefenseStrategy highSpeedMoveDefense = new HighSpeedMoveDefense();
 
 
+        //게임시작
+        System.out.println("포켓몬 월드에 오신것을 환영합니다!!!!!");
+        Poketmon pika = poketmonFactory.getPoketmon("피카츄");
+        pika.setAttackStrategy(htVoltsAttack);
+        pika.setDefenseStrategy(highSpeedMoveDefense);
+
+        System.out.println("피카츄 공격---------------");
+        pika.attack();
+        pika.defense();
+
+        System.out.println("피카츄 라이츄로 진화---------------");
+        pika.setEvolution(1);
+        pika.setAttackStrategy(millionVoltsAttack);
+        pika.attack();
+        pika.defense();
+    }
+}
+~~~
 
 
 출처 : https://gmlwjd9405.github.io/2018/07/06/strategy-pattern.html 및 내머리
