@@ -40,9 +40,97 @@
 
 
 ### 간단예시
-``
 
+~~~java
+public abstract class Poketmon {
 
+    private String name;
+    private int evolution;
+
+    public int getEvolution() {
+        return evolution;
+    }
+
+    public void setEvolution(int evolution) {
+        this.evolution = evolution;
+    }
+    public abstract void attack();
+    public abstract void defense();
+}
+~~~
+~~~java
+public class Pikachu extends Poketmon {
+
+    @Override
+    public void attack(){
+        System.out.println("십만볼트!!!");
+    }
+
+    @Override
+    public void defense() {
+        System.out.println("고속이동!!!");
+    }
+}
+~~~
+~~~java
+public class Fieri extends Poketmon {
+
+    @Override
+    public void attack() {
+        System.out.println("불꽃세례!!!");
+    }
+
+    @Override
+    public void defense() {
+        System.out.println("고속이동!!!");
+    }
+}
+~~~
+~~~java
+public class MrWei extends Poketmon {
+
+    @Override
+    public void attack(){
+        System.out.println("덩쿨채찍!!!");
+    }
+
+    @Override
+    public void defense() {
+        System.out.println("고속이동!!!");
+    }
+}
+~~~
+
+* 문제점
+1. 기존 포켓몬의 공격을 수정하는 경우
+    * 새로운 기능으로 변경하려고 기존 코드의 내용을 수정해야 하므로 OCP에 위배된다.
+    * 또한 포켓몬들의 defense() 메서드의 내용이 중복된다. 이런 중복 상황은 많은 문제를 야기하는 원인이 된다.
+    * 만약 공격또는 회피 방식에 문제가 있거나 새로운 방식으로 수정하려면 모든 중복 코드를 일관성있게 변경해야만 한다.
+
+1. 만약 포켓몬이 진화를 해서 기존의 공격(attack) 또는 방어(defense)을 추가/수정하는 경우
+    * 신규 포켓몬의 추가는 쉽다. 그러나 기존 포켓몬을 수정하는 것은 매우 어려움.
+~~~java
+public class Pikachu extends Poketmon {
+
+    @Override
+    public void attack(){
+        switch (getEvolution()){
+            case 0:
+                System.out.println("십만볼트!!!");
+                break;
+            case 1:
+                System.out.println("백만볼트!!!");
+            case 2:
+                System.out.println("천만볼트!!!");
+        }
+    }
+
+    @Override
+    public void defense() {
+        System.out.println("고속이동!!!");
+    }
+}
+~~~
 
 
 
