@@ -2,11 +2,11 @@
 1. [OOP 훑어보기](https://github.com/catchJava/wiki/wiki/Contents-::-OOP-%ED%9B%91%EC%96%B4%EB%B3%B4%EA%B8%B0) - 박대섭
 1. [자바의 인터페이스와 추상 클래스의 차이](https://github.com/catchJava/wiki/wiki/%EC%9E%90%EB%B0%94%EC%9D%98-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4) - 박대섭
 1. 자바 메모리구조(JVM) - 박기성
+1. 자바 컴파일 과정 - 김보영
 1. 클래스, 객체, 인스턴스의 차이 - 안병욱
 1. 자바 변수(메모리 구조와 더불어, 프리미티브 타입과 레퍼런스 타입의 차이) Wrapper class - 김남희
 1. 스트링과 스트링 버퍼, 스트링 빌더의 차이 - 김일환
 1. 자바 가비지컬렉터 - 정혜림
-1. 자바 컴파일 과정 - 김보영
 
 ## 중급
 1. 컬렉션 구조 및 종류(자료구조) (라이브러리) - 김일환
