@@ -1,6 +1,6 @@
 ## 기본
 1. [OOP 훑어보기](https://github.com/catchJava/wiki/wiki/Contents-::-OOP-%ED%9B%91%EC%96%B4%EB%B3%B4%EA%B8%B0) - 박대섭
-1. [자바의 인터페이스와 추상 클래스의 차이](https://github.com/catchJava/wiki/wiki/%EC%9E%90%EB%B0%94%EC%9D%98-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4) - 박대섭
+1. [자바의 인터페이스와 추상 클래스의 차이](https://github.com/catchJava/wiki/wiki/Contents-::-%EC%9E%90%EB%B0%94%EC%9D%98-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4) - 박대섭
 1. 클래스, 객체, 인스턴스의 차이 - 안병욱
 1. 자바 컴파일 과정 - 김보영
 1. JVM - 박기성
@@ -18,10 +18,10 @@
 1. 성능튜닝 - 안병욱 + 심화(같이 생각)
 
 ## 같이 진행
-1. [SOLID](https://github.com/catchJava/wiki/wiki/SOLID) - 박기성
+1. [SOLID](https://github.com/catchJava/wiki/wiki/Contents-::-SOLID) - 박기성
 1. [싱글톤](https://blog.naver.com/snt2525/221765171907) - 김남희
 1. [팩토리 메서드](https://blog.naver.com/snt2525/221641957063) - 김남희
-1. [스트래티지](https://github.com/catchJava/wiki/wiki/Strategy-Pattern) - 안병욱
+1. [스트래티지](https://github.com/catchJava/wiki/wiki/Contents-::-Strategy-Pattern) - 안병욱
 1. [생산자-소비자](https://blog.naver.com/snt2525/221771213359) - 김남희
 1. 커맨드 - 박대섭
 1. 프록시 - 김남희
