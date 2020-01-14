@@ -17,7 +17,7 @@
 1. 동시성, Thread - 박기성
 1. 성능튜닝 - 안병욱 + 심화(같이 생각)
 
-## 같이 진행
+## 디자인 패턴
 1. [SOLID](https://github.com/catchJava/wiki/wiki/Contents-::-SOLID) - 박기성
 1. [싱글톤](https://blog.naver.com/snt2525/221765171907) - 김남희
 1. [팩토리 메서드](https://blog.naver.com/snt2525/221641957063) - 김남희
