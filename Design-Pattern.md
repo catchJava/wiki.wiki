@@ -54,4 +54,5 @@
     5. 커맨드(Command)  
     실행될 기능을 캡슐화함으로써 주어진 여러 기능을 실행할 수 있는 재사용성이 높은 클래스를 설계하는 패턴
 
-`출저 : https://gmlwjd9405.github.io/2018/07/06/design-pattern.html`
+# References
+https://gmlwjd9405.github.io/2018/07/06/design-pattern.html
