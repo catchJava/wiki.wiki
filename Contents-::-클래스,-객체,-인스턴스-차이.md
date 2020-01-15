@@ -34,6 +34,7 @@
           * 즉, 인스턴스라는 용어는 반드시 클래스와 객체 사이의 관계로 한정지어서 사용할 필요는 없다.
      * 인스턴스는 어떤 원본(추상적인 개념)으로부터 ‘생성된 복제본’을 의미한다.
 
+재미로 볼만한 글 : [바로가기](https://www.joinc.co.kr/w/Site/SoftWare_engineering/OOP)
 
 ***
 ~~~java
@@ -57,6 +58,7 @@ https://gmlwjd9405.github.io/2018/09/17/class-object-instance.html
 
 
 ***
+
 ### 클래스, 객체, 인스턴스의 차이
 * 클래스(Class) VS 객체(Object)
      * 클래스는 ‘설계도’, 객체는 ‘설계도로 구현한 모든 대상’을 의미한다.
@@ -82,5 +84,115 @@ https://gmlwjd9405.github.io/2018/09/17/class-object-instance.html
           * ‘예시(Exemplification)’라고도 부른다.
 
 
+~~~java
+package org.opentutorials.javatutorials.object;
+ 
+public class CalculatorDemo {
+ 
+    public static void main(String[] args) {
+        // 입에 담을 수 없는 매우 어려운 로직
+        System.out.println(10 + 20);
+        System.out.println(20 + 40);
+    }
+ 
+}
+~~~
+
+* 해당 부분에서 중복으로 사용되고 있는 "더하기" 라는 기능을 하나의 메소드로 만들어서 새롭게 구현
+
+~~~java
+package org.opentutorials.javatutorials.object;
+ 
+public class CalculatorDemo2 {
+ 
+    public static void sum(int left, int right) {
+        System.out.println(left + right);
+    }
+ 
+    public static void main(String[] args) {
+        sum(10, 20);
+        sum(20, 40);
+    }
+ 
+}
+~~~
+
+* 여기에 "나누기" 와 같은 다른 기능이 추가된다면?
+
+~~~java
+package org.opentutorials.javatutorials.object;
+ 
+public class ClaculatorDemo3 {
+ 
+    public static void avg(int left, int right) {
+        System.out.println((left + right) / 2);
+    }
+ 
+    public static void sum(int left, int right) {
+        System.out.println(left + right);
+    }
+ 
+    public static void main(String[] args) {
+        int left, right;
+ 
+        left = 10;
+        right = 20;
+ 
+        sum(left, right);
+        avg(left, right);
+ 
+        left = 20;
+        right = 40;
+ 
+        sum(left, right);
+        avg(left, right);
+    }
+ 
+}
+~~~
+
+### 위의 코드를 class로 변경 해본다면?
+* 분류화 작업을 통해 공통된 클래스를 만들수 있다.
+![분류화](https://s3.ap-northeast-2.amazonaws.com/opentutorials-user-file/module/516/1863.gif) 
+
+* 메소드 sum과 avg는 변수 left와 right와 서로 연관 되어 있다. 
+* 또한 합계와 평균을 구하는 작업은 다른 에플리케이션에서도 사용할 수 있는 기능.
+* 이것들을 그룹핑해서 하나의 부품으로 만들면 필요할 때마다 반복적으로 사용할 수 있을 것이다. 
+
+~~~java
+class Calculator{
+    int left, right;
+      
+    public void setOprands(int left, int right){
+        this.left = left;
+        this.right = right;
+    }
+      
+    public void sum(){
+        System.out.println(this.left+this.right);
+    }
+      
+    public void avg(){
+        System.out.println((this.left+this.right)/2);
+    }
+}
+
+public class CalculatorDemo4 {
+      
+    public static void main(String[] args) {
+          
+        Calculator c1 = new Calculator();
+        c1.setOprands(10, 20);
+        c1.sum();       
+        c1.avg();       
+          
+        Calculator c2 = new Calculator();
+        c2.setOprands(20, 40);
+        c2.sum();       
+        c2.avg();
+    }
+  
+}
+~~~
 
 출처 : https://gmlwjd9405.github.io/2018/09/17/class-object-instance.html
