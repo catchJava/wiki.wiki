@@ -122,20 +122,38 @@ public class Ceo {
     장점 : 요청부와 동작부를 분리시켜주기 때문에 시스템의 결합도를 낮출 수 있으며, 각 객체들이 수정되어도 다른 객체가 영향을 받지 않는다.
     단점 : Receiver의 동작이 추가된다면 그 동작에 대한 클래스를 만들어야 하기 때문에, 다소 많은 잡다한 클래스들이 추가된다는 단점이 있다.
 
-## 어디서 쓰고 있을까?
+## 어디서 주로 사용하고 있을까?
 Java의 Thread가 전형적인 Command 패턴의 형태라 할 수 있다.
 ~~~java
 public class Main {
-  public static void main(String[] args) {
-    Thread t = new Thread(new Command());
-    t.start();  /* run을 실행하지만 Command가 무엇을 하는지는 모른다 */
+    public static void main(String[] args) {
+        Thread t = new Thread(new Command());
+        t.start();  /* run을 실행하지만 Command가 무엇을 하는지는 모른다 */
   }
 }
 
 class Command implements Runnable {
-  @Override
-  public void run() {
-    System.out.println("RUN!");
-  }
+    @Override
+    public void run() {
+        System.out.println("RUN!");
+    }
 }
 ~~~
+
+## 활용
+* Command 패턴 활용 :
+    1. 요청을 Command 객체에 캡슐화해서 작업 큐(Queue) 에 저장하기
+    큐의 한쪽은 커맨드를 추가, 다른 한쪽은 커맨드를 처리하기 위한 스레드(Thread)들이 대기하고 있다고 하자.
+    각 스레드에서는 우선 커맨드의 execute() 메소드를 호출하고, 이 작업을 완료하면 커맨드 객체를
+    보내버리고 새로운 커맨드 객체를 가져오는 작업을 하게 된다.
+    위와 같은 방법으로 스케줄러, 스레드 풀, 웹 서버 등에 활용할 수 있다.
+
+    2. 요청을 로그(Log)에 기록하기
+    어떤 애플리케이션에서는 모든 행동을 기록해놨다가 그 애플리케이션이 다운되었을 경우,
+    나중에 그 행동들을 다시 호출해서 복구를 할 수 있도록 해야 한다.
+    이를 위해 Command 인터페이스에 execute(), undo() 이외에 store(), load() 를 추가하자.
+    어떤 명령을 실행하면서 디스크에 실행 히스토리를 기록해 애플리케이션이 다운되면
+    커맨드 객체를 다시 로딩하고 execute() 메소드들을 자동으로 순서대로 실행하면 된다.
+    매번 저장하기 힘든 경우에는 마지막 체크 포인트 이후로 한 모든 작업을 저장한 다음에
+    다운되었을 때 기존 체크 포인트에 최근 수행된 작업을 다시 적용하는 방법을 사용하면 된다.
+    위와 같은 테크닉을 확장해서 DB의 트랜잭션을 활용해 commit, rollback 연산을 구현할 수 있을 것이다.
