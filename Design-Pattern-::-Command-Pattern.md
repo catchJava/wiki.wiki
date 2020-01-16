@@ -19,4 +19,77 @@
     Invoker : 기획자  
     Command : 기획서  
     execute() : 개발 요청  
-    Action() : 개발  
+    Action() : 개발 시작  
+
+* 기획서 인터페이스 정의하기(Command)
+~~~java
+public interface Command {
+    public abstract void execute();
+}
+~~~
+    커맨드 객체에는 execute() 메소드 하나밖에 지원 하지 않는다. 
+    하지만 나중에 여기에 작업 취소 기능을 위해 cancel() 메소드 등을 추가할 수 있다.
+
+* 개발자 객체 만들기 (Receiver)
+~~~java
+public class Developer {
+    public void start() {
+        System.out.println("개발 시작!");
+    }
+
+    public void stop() {
+        System.out.println("개발 중지!");
+    }
+}
+~~~
+
+* 인터페이스를 상속받는 커맨드 객체 만들기
+~~~java
+public class Develop implements Command {
+    Developer developer; 
+        
+    public Develop(Developer developer) {
+        this.developer = developer;
+    }
+ 
+    public void execute() {
+        developer.start();
+    }
+}
+~~~
+
+* 기획자 객체 만들기(Invoker)
+~~~java
+public class Planner {
+    
+    Command plan;
+ 
+    public Planner() {}
+    
+    public void setCommand(Command command) {plan = command;}
+    
+    public void completed() { plan.execute(); }
+ 
+}
+~~~
+    커맨드 객체를 저장하는 인보커 객체를 만든다.  
+    클라이언트 객체에서 buttonPressed() 메소드를 호출하면 저장된 커맨드 객체에서 execute() 메소드를 호출하게 된다. 
+
+
+* 대표 객체 만들기(Client)
+~~~java
+public class Ceo {
+    public static void main(String[] args) {
+        Planner planner = new Planner();
+        Developer developer = new Developer();
+        Develop develop = new Develop(developer);
+        
+        planner.setCommand(develop);
+        planner.completed();
+    }
+}
+~~~
+
+    사용자는 커맨드 객체를 만들어, 인보커 객체인 Planner 객체로 setCommand() 메소드를 통해 전달합니다.
+    그리고 클라이언트 객체가 completed() 메소드를 호출하면 execute() 메소드가 호출되면서, 개발자의 start()메소드가 연달아 호출되어
+    "개발 시작!"이라는 텍스트가 노출된다.
