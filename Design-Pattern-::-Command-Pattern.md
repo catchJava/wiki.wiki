@@ -118,6 +118,24 @@ public class Ceo {
 }
 ~~~
 
-## 마치며..
+## 장단점
     장점 : 요청부와 동작부를 분리시켜주기 때문에 시스템의 결합도를 낮출 수 있으며, 각 객체들이 수정되어도 다른 객체가 영향을 받지 않는다.
     단점 : Receiver의 동작이 추가된다면 그 동작에 대한 클래스를 만들어야 하기 때문에, 다소 많은 잡다한 클래스들이 추가된다는 단점이 있다.
+
+## 어디서 쓰고 있을까?
+Java의 Thread가 전형적인 Command 패턴의 형태라 할 수 있다.
+~~~java
+public class Main {
+  public static void main(String[] args) {
+    Thread t = new Thread(new Command());
+    t.start();  /* run을 실행하지만 Command가 무엇을 하는지는 모른다 */
+  }
+}
+
+class Command implements Runnable {
+  @Override
+  public void run() {
+    System.out.println("RUN!");
+  }
+}
+~~~
