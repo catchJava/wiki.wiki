@@ -16,7 +16,7 @@
 ## 예시
     회사 업무를 예로 들어보자.
 
-    1. 대표는 기획자에게 사이트 기능 추가를 요청한다.  
+    1. 대표가 기획자에게 웹 기능 개발을 요청한다.  
     2. 기획자는 대표의 요청에 따라 기획서를 작성한다.  
     3. 기획자는 작성된 기획서를 개발팀에 전달하여 개발 요청한다.  
     4. 개발자는 작성된 기획서에 따라 기능을 개발한다.  
@@ -96,6 +96,27 @@ public class Ceo {
     사용자는 커맨드 객체를 만들어, 인보커 객체인 Planner 객체로 setCommand() 메소드를 통해 전달합니다.
     그리고 클라이언트 객체가 completed() 메소드를 호출하면 execute() 메소드가 호출되면서, 개발자의 start()메소드가 연달아 호출되어
     "개발 시작!"이라는 텍스트가 노출된다.
+
+* 디자인도 같이 진행해보자!
+~~~java
+public class Ceo {
+    public static void main(String[] args) {
+        Planner planner = new Planner();
+        Designer designer = new Designer();
+        Design design = new Design(designer);
+
+        Developer developer = new Developer();
+        Develop develop = new Develop(developer);
+        
+        planner.setCommand(design);
+        planner.completed();
+
+        planner.setCommand(develop);
+        planner.completed();
+
+    }
+}
+~~~
 
 ## 정리
 ### 장점/단점
