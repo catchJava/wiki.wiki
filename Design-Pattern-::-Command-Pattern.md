@@ -31,7 +31,7 @@
 * 기획서 인터페이스 정의하기(Command)
 ~~~java
 public interface Command {
-    public abstract void execute();
+    public void execute();
 }
 ~~~
     커맨드 객체에는 execute() 메소드 하나밖에 지원 하지 않는다. 
@@ -42,10 +42,6 @@ public interface Command {
 public class Developer {
     public void start() {
         System.out.println("개발 시작!");
-    }
-
-    public void stop() {
-        System.out.println("개발 중지!");
     }
 }
 ~~~
@@ -79,8 +75,8 @@ public class Planner {
  
 }
 ~~~
-    커맨드 객체를 저장하는 인보커 객체를 만든다.  
-    클라이언트 객체에서 buttonPressed() 메소드를 호출하면 저장된 커맨드 객체에서 execute() 메소드를 호출하게 된다. 
+    커맨드 객체를 저장하는 Invoker 객체를 만든다.  
+    클라이언트 객체에서 completed() 메소드를 호출하면 저장된 커맨드 객체에서 execute() 메소드를 호출하게 된다. 
 
 
 * 대표 객체 만들기(Client)
