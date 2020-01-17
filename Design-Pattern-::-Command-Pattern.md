@@ -32,6 +32,7 @@
 ~~~java
 public interface Command {
     public void execute();
+    public void cancel();
 }
 ~~~
     커맨드 객체에는 execute() 메소드 하나밖에 지원 하지 않는다. 
@@ -42,6 +43,9 @@ public interface Command {
 public class Developer {
     public void start() {
         System.out.println("개발 시작!");
+    }
+    public void stop() {
+        System.out.println("개발 중지!");
     }
 }
 ~~~
@@ -54,9 +58,15 @@ public class Develop implements Command {
     public Develop(Developer developer) {
         this.developer = developer;
     }
- 
+   
+    @Override
     public void execute() {
         developer.start();
+    }
+
+    @Override
+    public void cancel() {
+        developer.stop();
     }
 }
 ~~~
@@ -72,6 +82,8 @@ public class Planner {
     public void setCommand(Command command) {plan = command;}
     
     public void completed() { plan.execute(); }
+
+    public void fail() { plan.cancel(); }
  
 }
 ~~~
@@ -88,7 +100,13 @@ public class Ceo {
         Develop develop = new Develop(developer);
         
         planner.setCommand(develop);
-        planner.completed();
+
+        try {
+              planner.completed();
+        }catch {
+              planner.fail();
+        }
+        
     }
 }
 ~~~
