@@ -3,7 +3,7 @@
 1. [자바의 인터페이스와 추상 클래스의 차이](https://github.com/catchJava/wiki/wiki/Contents-::-%EC%9E%90%EB%B0%94%EC%9D%98-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%99%80-%EC%B6%94%EC%83%81%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%B0%A8%EC%9D%B4) - 박대섭
 1. [클래스, 객체, 인스턴스의 차이 - 안병욱](https://github.com/catchJava/wiki/wiki/Contents-::-%ED%81%B4%EB%9E%98%EC%8A%A4,-%EA%B0%9D%EC%B2%B4,-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%B0%A8%EC%9D%B4)
 1. [자바 컴파일 과정](https://github.com/catchJava/wiki/wiki/Contents-::-%EC%9E%90%EB%B0%94-%EC%BB%B4%ED%8C%8C%EC%9D%BC-%EA%B3%BC%EC%A0%95) - 김보영
-1. JVM - 박기성
+1. [JVM](https://github.com/catchJava/wiki/wiki/Contents-::-JVM) - 박기성
 1. 자바 메모리구조 - 김남희
 1. 자바 가비지컬렉터 - 정혜림
 1. 자바 변수(메모리 구조와 더불어, 프리미티브 타입과 레퍼런스 타입의 차이) Wrapper class - 김남희
