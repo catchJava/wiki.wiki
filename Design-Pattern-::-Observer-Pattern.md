@@ -22,21 +22,21 @@
 - EventSubscriber : 이벤트 고객. NewsMachine이 새로운 뉴스를 notifyObserver 할때마다 update가 호출된다.
 
 1. Observer 인터페이스 정의
-```
+~~~java
 public interface Observer {
     public void update(String title, String news);
 }
-```
+~~~
 2. Publisher 인터페이스 정의
-```
+~~~java
 public interface Publisher {
     public void add(Observer observer);
     public void delete(Observer observer);
     public void notifyObserver();
 }
-```
+~~~
 3. NewsMachine 클래스
-```
+~~~java
 import java.util.ArrayList;
 
 public class NewsMachine implements Publisher {
@@ -72,9 +72,9 @@ public class NewsMachine implements Publisher {
         notifyObserver();
     }
 }
-```
+~~~
 4. AnnualSubscriber 클래스
-```
+~~~java
 public class AnnualSubscriber implements Observer {
     private String newsString;
     private Publisher publisher;
@@ -95,9 +95,9 @@ public class AnnualSubscriber implements Observer {
         System.out.println(newsString);
     }
 }
-```
+~~~
 5. EventSubscriber 클래스
-```
+~~~java
 public class EventSubscriber implements Observer {
     private String newsString;
     private Publisher publisher;
@@ -122,9 +122,9 @@ public class EventSubscriber implements Observer {
         publisher.delete(this);
     }
 }
-```
+~~~
 6. main()
-```
+~~~java
 public class MainClass {
     public static void main(String[] args) {
         NewsMachine newsMachine = new NewsMachine();
@@ -138,9 +138,9 @@ public class MainClass {
         newsMachine.setNewsInfo("주요 뉴스", "아카데미 4관왕 '기생충'");
     }
 }
-```
+~~~
 7. 실행결과
-```
+~~~java
 ========== 오늘의 뉴스 (정기구독자용) ==========
 오늘의 날씨
 >> 맑음
@@ -150,9 +150,8 @@ public class MainClass {
 ========== 오늘의 뉴스 (정기구독자용) ==========
 주요 뉴스
 >> 아카데미 4관왕 '기생충'
-```
+~~~
 1번째에는 두 구독자 모두 뉴스를 받았고,
-
 2번째 뉴스에는 구독을 취소한 이벤트구독자는 제외되었다.
 
 ## 옵저버 패턴이 어디에 쓰일까?
