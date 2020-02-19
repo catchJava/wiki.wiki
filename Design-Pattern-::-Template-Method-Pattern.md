@@ -46,8 +46,7 @@
 ~~~java
 public abstract class AbstGameConnectionHelper {
 
-    // 알고리즘의 단계 외부에서 접근하지 못하도록 접근제어지시자 지정
-    protected abstract String doSecurity(String string);
+    protected abstract Object doSecurity(String string);
 
     protected abstract boolean authentication(String id, String password);
 
@@ -60,12 +59,12 @@ public abstract class AbstGameConnectionHelper {
     public String requestConnection(String userParam) {
 
         // 보안 작업 -> 암호화된 유저 정보를 복호화 한다.
-        String userInfo = doSecurity(userParam);
+        Object userInfo = doSecurity(userParam);
 
 
         //복호화된 유저 정보를 할당 받는다.
-        String id = "ilhwan";
-        String pw = "123123123";
+        String id = userInfo.getId();
+        String pw = userInfo.getPw();
 
         // 아이디와 비밀번호의 유효성을 검사한다.
         if (!authentication(id, pw)) {
@@ -88,6 +87,7 @@ public abstract class AbstGameConnectionHelper {
         return connection(userParam);
     }
 }
+
 ~~~
 
 
