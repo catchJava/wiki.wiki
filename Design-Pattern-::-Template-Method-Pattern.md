@@ -42,7 +42,7 @@
 ### 코드
 
 ***
-**템플릿 메서드를 정의하는 클래스**
+**템플릿 메서드와 알고리즘 단계를 정의하는 클래스**
 ~~~java
 public abstract class AbstGameConnectionHelper {
 
@@ -92,7 +92,7 @@ public abstract class AbstGameConnectionHelper {
 
 
 ***
-**물려받은 메서드를 정의하는 클래스**
+**알고리즘 단계를 구현하는 서브클래스**
 
 
 
@@ -158,7 +158,7 @@ public class MainGameConnection {
 ~~~
 
 ### 게임접속 기능에 추가 기능이 필요하다면?
-추상 메서드를 정의하는 클래스 즉 DefaultGameConnectionHelper에서 추가기능을 개발하면 된다.
+추상 메서드를 정의하는 클래스 즉 DefaultGameConnectionHelper에서 즉 서브클래스에서 추가기능을 개발하면 된다.
 
 
 
