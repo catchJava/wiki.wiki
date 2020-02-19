@@ -37,6 +37,10 @@
 1. 보안과정 : 유저가 입력한 id pw값을 암복호화 한다. ( doSecurity(String string) : String )
 2. 인증과정 : 유저가 입력한 id pw값을 검증한다. ( authentication(String id, String password) : boolean )
 3. 권한과정 : 유저가 유료 or 무료 or 운영자 or 권한이 없는지 확인한다. ( authorization(String userId) : int)
-4. 접속과정 : 유저에게 접속 완료 정보를 넘겨준다. ( connection(String info) : String) 
+4. 접속과정 : 유저에게 접속 완료 정보를 넘겨준다. ( connection(String info) : String)
+
+### 코드
+
+
 
 
