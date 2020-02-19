@@ -46,13 +46,13 @@
 ~~~java
 public abstract class AbstGameConnectionHelper {
 
-    abstract String doSecurity(String string);
+    protected abstract String doSecurity(String string);
 
-    abstract boolean authentication(String id, String password);
+    protected abstract boolean authentication(String id, String password);
 
-    abstract int authorization(String userId);
+    protected abstract int authorization(String userId);
 
-    abstract String connection(String info);
+    protected abstract String connection(String info);
 
 
     // 템플릿 메소드
