@@ -23,4 +23,4 @@
 
 
 ## 기본 설계
-![test](file:///C:/Users/Il-Hwan/Downloads/templateUML.png)
+![](file:///C:/Users/Il-Hwan/Downloads/templateUML.png)
