@@ -23,4 +23,20 @@
 
 
 ## 기본 설계
-![test](C:/Users/Il-Hwan/Downloads/templateUML.png)
+![템플릿메소드패턴 기본구조](https://user-images.githubusercontent.com/47829414/74857258-c7247600-5386-11ea-814a-7ce1d7e4f0f5.png)
+
+
+## 예제
+
+### 프로그램 목표
+
+* 신작 게임의 접속을 구현해보자 ( requestConnection(String userParam) : String )
+
+### 프로그램 구현을 위한 알고리즘
+
+1. 보안과정 : 유저가 입력한 id pw값을 암복호화 한다. ( doSecurity(String string) : String )
+2. 인증과정 : 유저가 입력한 id pw값을 검증한다. ( authentication(String id, String password) : boolean )
+3. 권한과정 : 유저가 유료 or 무료 or 운영자 or 권한이 없는지 확인한다. ( authorization(String userId) : int)
+4. 접속과정 : 유저에게 접속 완료 정보를 넘겨준다. ( connection(String info) : String) 
+
+
