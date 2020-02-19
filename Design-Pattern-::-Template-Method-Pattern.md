@@ -41,6 +41,109 @@
 
 ### 코드
 
+***
+**템플릿 메서드를 정의하는 클래스**
+~~~java
+public abstract class AbstGameConnectionHelper {
+
+    abstract String doSecurity(String string);
+
+    abstract boolean authentication(String id, String password);
+
+    abstract int authorization(String userId);
+
+    abstract String connection(String info);
+
+
+    // 템플릿 메소드
+    public String requestConnection(String userParam) {
+
+        // 보안 작업 -> 암호화된 유저 정보를 복호화 한다.
+        String userInfo = doSecurity(userParam);
+
+
+        //복호화된 유저 정보를 할당 받는다.
+        String id = "ilhwan";
+        String pw = "123123123";
+
+        // 아이디와 비밀번호의 유효성을 검사한다.
+        if (!authentication(id, pw)) {
+            throw new Error("아이디 암호 불일치");
+        }
+
+        // 유저정보의 권한정보를 가져온다.
+        int i = authorization(id);
+        switch (i){
+            case 1 : // 무료회원
+                break;
+            case 2 : // 유료회원
+                break;
+            case 3 : // 권한없음
+                break;
+            case 4: // 운영자
+                break;
+        }
+
+        return connection(userParam);
+    }
+}
+~~~
+
+
+***
+**물려받은 메서드를 정의하는 클래스**
+
+
+
+~~~java
+public class DefaultGameConnectionHelper extends AbstGameConnectionHelper {
+
+    @Override
+    String doSecurity(String userParam) {
+        System.out.println("디코드 작업");
+        return userParam;
+    }
+
+    @Override
+    boolean authentication(String id, String password) {
+        System.out.println("아이디 암호 확인 과정");
+
+        if (true) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    @Override
+    int authorization(String userId) {
+        System.out.println("권한 확인");
+
+        return 0;
+    }
+
+    @Override
+    String connection(String info) {
+        System.out.println("마지막 접속 단계");
+        return "LOGIN SUCCESS";
+    }
+}
+~~~
+
+
+***
+**템플릿 메소드 패턴 실행 클래스**
+
+~~~java
+public class MainGameConnection {
+    public static void main(String[] args) {
+
+        AbstGameConnectionHelper helper = new DefaultGameConnectionHelper();
+
+        helper.requestConnection("아이디와 암호");
+    }
+}
+~~~
 
 
 
