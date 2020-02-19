@@ -100,13 +100,13 @@ public abstract class AbstGameConnectionHelper {
 public class DefaultGameConnectionHelper extends AbstGameConnectionHelper {
 
     @Override
-    String doSecurity(String userParam) {
+    protected String doSecurity(String userParam) {
         System.out.println("디코드 작업");
         return userParam;
     }
 
     @Override
-    boolean authentication(String id, String password) {
+    protected boolean authentication(String id, String password) {
         System.out.println("아이디 암호 확인 과정");
 
         if (true) {
@@ -117,14 +117,14 @@ public class DefaultGameConnectionHelper extends AbstGameConnectionHelper {
     }
 
     @Override
-    int authorization(String userId) {
+    protected int authorization(String userId) {
         System.out.println("권한 확인");
 
         return 0;
     }
 
     @Override
-    String connection(String info) {
+    protected String connection(String info) {
         System.out.println("마지막 접속 단계");
         return "LOGIN SUCCESS";
     }
