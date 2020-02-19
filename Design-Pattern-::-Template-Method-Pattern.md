@@ -46,6 +46,7 @@
 ~~~java
 public abstract class AbstGameConnectionHelper {
 
+    // 알고리즘의 단계 외부에서 접근하지 못하도록 접근제어지시자 지정
     protected abstract String doSecurity(String string);
 
     protected abstract boolean authentication(String id, String password);
