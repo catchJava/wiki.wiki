@@ -157,5 +157,27 @@ public class MainGameConnection {
 마지막 접속 단계
 ~~~
 
+### 게임접속 기능에 추가 기능이 필요하다면?
+추상 메서드를 정의하는 클래스 즉 DefaultGameConnectionHelper에서 추가기능을 개발하면 된다.
+
+
+
+_**추가 요구사항으로 미성년자일 경우 셧다운제에 의하여 10시가 지났다면 권한 회수**_
+
+
+~~~java
+@Override
+    int authorization(String userId) {
+        System.out.println("권한 확인");
+
+        /*
+        추가 요구사항으로 미성년자일 경우
+        셧다운제에 의하여 10시가 지났다면 권한 회수
+         */
+        return 0;
+    }
+~~~
+
+
 
 
