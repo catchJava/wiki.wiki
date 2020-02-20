@@ -5,8 +5,8 @@
 1. [자바 컴파일 과정](https://github.com/catchJava/wiki/wiki/Contents-::-%EC%9E%90%EB%B0%94-%EC%BB%B4%ED%8C%8C%EC%9D%BC-%EA%B3%BC%EC%A0%95) - 김보영
 1. [JVM](https://github.com/catchJava/wiki/wiki/Contents-::-JVM) - 박기성
 1. [자바 메모리구조](https://blog.naver.com/snt2525/221814996403) - 김남희
-1. 자바 가비지컬렉터 - 정혜림
 1. 자바 변수(메모리 구조와 더불어, 프리미티브 타입과 레퍼런스 타입의 차이) Wrapper class - 김남희
+1. 자바 가비지컬렉터 - 정혜림
 1. 스트링과 스트링 버퍼, 스트링 빌더의 차이 - 김일환
 
 ## 중급
