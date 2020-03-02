@@ -114,6 +114,14 @@ public class Main {
     }
 }
 ~~~
+~~~java
+결과화면
+
+payco 어댑터 사용
+페이코 결제
+payco 어댑터 사용
+페이코 환불
+~~~
 
 
 * 집합관계 사용
@@ -163,4 +171,12 @@ public class Main {
         pgAdapterFactory.getAdapter("lgu").refund();
     }
 }
+~~~
+~~~java
+결과 화면
+
+Lgu 어댑터 사용
+LGU 결제
+Lgu 어댑터 사용
+LGU 환불
 ~~~
