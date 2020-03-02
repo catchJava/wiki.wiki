@@ -45,6 +45,7 @@ String b3 = "banana";
 
 System.out.println(b1 == b1.intern()); // 1
 System.out.println(b3 == b1.intern()); // 2
+
 ~~~
 
 * intern() 메소드는 Heap 메모리에 있는 String 객체는 String Constant Pool로 이동하게 된다. 따라서 1의 출력 값은 false가 되고, 2의 출력 값은 true가 된다.
