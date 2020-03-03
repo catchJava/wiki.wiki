@@ -50,3 +50,8 @@ System.out.println(b3 == b1.intern()); // 2
 
 * intern() 메소드는 Heap 메모리에 있는 String 객체는 String Constant Pool로 이동하게 된다. 따라서 1의 출력 값은 false가 되고, 2의 출력 값은 true가 된다.
 
+
+### StringBuffer, StringBuilder
+**1. String 클래스와의 가장 큰 차이점은 가변특징을 갖고 있음**
+
+
