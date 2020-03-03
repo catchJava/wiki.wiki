@@ -62,6 +62,6 @@ System.out.println(b3 == b1.intern()); // 2
 * StringBuffer의 경우 동기화의 지원으로 단일 성능으로만 따지면 StringBuilder > StringBuffer 이며 append()연산이 약 1억 6천만 수행될 때 약 2.6초의 차이가 난다고 함(유의미한지 모르겠지만 이정도의 성능 차이면 Thread Safe한 StringBuffer로 쓰는게 낫지 않을까)
 
 ### 정리
-**String 클래스는 불변객체이기 때문에 문자열의 연산이 많은 로직에서는 부적합, 하지만 조회가 많은 환경에서는 성능이 가장 좋다.**
-**StringBuffer, StringBuilder 클래스는 가변객체이기 때문에 문자열 연산이 많이 수행되는 환경에 적합하며, StringBuffer 클래스는 동기화가 지원되므로 멀티쓰레드 환경에 적합하다.**
+* **String 클래스는 불변객체이기 때문에 문자열의 연산이 많은 로직에서는 부적합, 하지만 조회가 많은 환경에서는 성능이 가장 좋다.**
+* **StringBuffer, StringBuilder 클래스는 가변객체이기 때문에 문자열 연산이 많이 수행되는 환경에 적합하며, StringBuffer 클래스는 동기화가 지원되므로 멀티쓰레드 환경에 적합하다.**
 
