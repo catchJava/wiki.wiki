@@ -180,7 +180,7 @@ public class StringBufferTest implements Runnable {
 
 * JDK 1.5 이상 버전 부터는 String 클래스에 '+' 연산자를 사용해도 내부적으로 StringBuilder 의 append() 메소드를 사용하기 때문에 성능차이가 없다는 의견이 있지만, 반복문 '+'연산이 많을수록 new StringBuilder()가 생성되기 때문에 성능저하 이슈가 있음.
 
-* String 클래스의 + 연산을 수십만번이나 할 경우가 있나? 하는 의견도 있지만 String의 길이가 길다면 단 한번의 + 연산을 해도 성능저하 이슈가 있음.
+* String 클래스의 + 연산을 수만 번이나 할 경우가 있나? 하는 의견도 있지만 String의 길이가 길다면 단 한번의 + 연산을 해도 성능저하 이슈가 있음.
 
 ~~~java
 str += "a"
