@@ -59,7 +59,124 @@ System.out.println(b3 == b1.intern()); // 2
 **2. StringBuffer, StringBuilder**
 * StringBuffer 클래스 : synchronized 키워드가 제공되어, 멀티쓰레드 환경에 적합( = Thread safe)
 * StringBuilder 클래스 : synchronized 키워드가 제공되지 않아, 싱글쓰레드 환경에 적합
+
+~~~java
+public class StringBuilderTest implements Runnable {
+    StringBuilder stringBuilder;
+
+    public StringBuilderTest() {
+        stringBuilder = new StringBuilder();
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i < 10000; i++) {
+            addchar();
+        }
+    }
+
+    private void addchar() {
+        try {
+            stringBuilder.append("A");
+            stringBuilder.append("A");
+            stringBuilder.append("A");
+            stringBuilder.deleteCharAt(0);
+            stringBuilder.append("A");
+            stringBuilder.append("A");
+            stringBuilder.append("A");
+            stringBuilder.deleteCharAt(0);
+            stringBuilder.deleteCharAt(0);
+            stringBuilder.deleteCharAt(0);
+            stringBuilder.deleteCharAt(0);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        StringBuilderTest stringBuilderTest = new StringBuilderTest();
+
+        Thread thread1 = new Thread(stringBuilderTest);
+        Thread thread2 = new Thread(stringBuilderTest);
+
+        thread1.start();
+        thread2.start();
+
+        try {
+            thread1.join();
+            thread2.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println(stringBuilderTest.stringBuilder.length());  // 19290
+
+    }
+}
+~~~
+
+
+~~~java
+public class StringBufferTest implements Runnable {
+    StringBuffer stringBuffer;
+
+    public StringBufferTest() {
+        stringBuffer = new StringBuffer();
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i < 10000; i++) {
+            addchar();
+        }
+    }
+
+    private void addchar() {
+        try {
+            stringBuffer.append("A");
+            stringBuffer.append("A");
+            stringBuffer.append("A");
+            stringBuffer.deleteCharAt(0);
+            stringBuffer.append("A");
+            stringBuffer.append("A");
+            stringBuffer.append("A");
+            stringBuffer.deleteCharAt(0);
+            stringBuffer.deleteCharAt(0);
+            stringBuffer.deleteCharAt(0);
+            stringBuffer.deleteCharAt(0);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        StringBufferTest stringBufferTest = new StringBufferTest();
+
+        Thread thread1 = new Thread(stringBufferTest);
+        Thread thread2 = new Thread(stringBufferTest);
+
+        thread1.start();
+        thread2.start();
+
+        try {
+            thread1.join();
+            thread2.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println(stringBufferTest.stringBuffer.length()); // 20000
+
+    }
+}
+~~~
+
+
 * StringBuffer의 경우 동기화의 지원으로 단일 성능으로만 따지면 StringBuilder > StringBuffer 이며 append()연산이 약 1억 6천만 수행될 때 약 2.6초의 차이가 난다고 함(유의미한지 모르겠지만 이정도의 성능 차이면 Thread Safe한 StringBuffer로 쓰는게 낫지 않을까)
+
+![image](https://user-images.githubusercontent.com/47829414/75950258-0658d800-5eec-11ea-80de-f3705746d04a.png)
 
 ### 정리
 * **String 클래스는 불변객체이기 때문에 문자열의 연산이 많은 로직에서는 부적합, 하지만 조회가 많은 환경에서는 성능이 가장 좋다.**
