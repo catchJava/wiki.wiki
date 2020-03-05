@@ -6,4 +6,5 @@
 > 조건에 따른 객체 생성을 팩토리 클래스로 위임하여, 팩토리 클래스에서 객체를 생성하는 패턴
 
 https://blog.naver.com/snt2525/221641957063
+
 https://victorydntmd.tistory.com/300
