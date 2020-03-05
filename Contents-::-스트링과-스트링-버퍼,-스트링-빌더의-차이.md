@@ -182,11 +182,11 @@ public class StringBufferTest implements Runnable {
 
 * String 클래스의 + 연산을 수십만번이나 할 경우가 있나? 하는 의견도 있지만 String의 길이가 길다면 단 한번의 + 연산을 해도 성능저하 이슈가 있음.
 
-* 예를들어 글자수 길이가 1MB(길이가 100만)인 String 변수 str이 있다고 가정한다면, 
 ~~~java
 String str += 'a'
 ~~~
-수행할 때 new StringBuilder(str).append(a)로 컴파일 되는 것은 분명하지만, 100만 길이를 통째로 읽어서 메모리에 100만개의 공간이 연속된 곳을 찾아 할당하여 append(a)를 수행하기 때문에 매우 비효율적이다.
+
+* 예를들어 글자수 길이가 1MB(길이가 100만)인 String 변수 str이 있다고 가정한다면, 수행할 때 new StringBuilder(str).append(a)로 컴파일 되는 것은 분명하지만, 100만 길이를 통째로 읽어서 메모리에 100만개의 공간이 연속된 곳을 찾아 할당하여 append(a)를 수행하기 때문에 매우 비효율적이다.
 
 ### 정리
 * **String 클래스는 불변객체이기 때문에 문자열의 연산이 많은 로직에서는 부적합, 하지만 조회가 많은 환경에서는 성능이 가장 좋다.**
