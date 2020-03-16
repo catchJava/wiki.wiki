@@ -31,8 +31,8 @@
 1. [옵저버](https://github.com/catchJava/wiki/wiki/Design-Pattern-::-Observer-Pattern) - 정혜림
 1. [템플릿메서드](https://github.com/catchJava/wiki/wiki/Design-Pattern-::-Template-Method-Pattern) - 김일환
 1. [어댑터](https://github.com/catchJava/wiki/wiki/Design-Pattern-::-Adapter-Pattern) - 안병욱
-1. 데코레이터 - 김지민
 1. [추상팩토리](https://github.com/catchJava/wiki/wiki/Design-Pattern-::-AbstractFactory-Pattern) - 박대섭
+1. 데코레이터 - 김지민
 
 ## 나중
 1. 이펙티브 자바
