@@ -21,7 +21,7 @@
 1. 김일환
 1. 안병욱
 1. 박대섭
-1. 박기성
+1. 김지민
 
 # Contents
 [바로가기](https://github.com/catchJava/wiki/wiki/Contents)
