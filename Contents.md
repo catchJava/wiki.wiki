@@ -12,7 +12,7 @@
 ## 중급
 1. [제네릭](https://github.com/catchJava/wiki/wiki/Contents-::-Generic) - 박대섭
 1. [컬렉션 구조 및 종류 1](https://github.com/catchJava/wiki/wiki/Contents-::-Collection-Step-1) - 박대섭
-1. 컬렉션 구조 및 종류(자료구조)2 (라이브러리) - 김일환
+1. 컬렉션 구조 및 종류 2 - 김일환
 1. 자바의 hash map 동작 구조 - 김남희
 1. 예외처리 - 안병욱
 1. 자바8 기술(함수형 인터페이스, 람다, 인터페이스의 정적메소드등등) - 정혜림
