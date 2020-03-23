@@ -10,7 +10,7 @@
 1. [자바 가비지컬렉터](https://github.com/catchJava/wiki/wiki/Contents-::-%EA%B0%80%EB%B9%84%EC%A7%80%EC%BB%AC%EB%A0%89%ED%84%B0) - 정혜림
 
 ## 중급
-1. 제네릭 - 박대섭
+1. [제네릭](https://github.com/catchJava/wiki/wiki/Contents-::-Generic) - 박대섭
 1. 컬렉션 구조 및 종류(자료구조)1 (라이브러리) - 박대섭
 1. 컬렉션 구조 및 종류(자료구조)2 (라이브러리) - 김일환
 1. 자바의 hash map 동작 구조 - 김남희
