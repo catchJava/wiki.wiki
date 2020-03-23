@@ -7,6 +7,8 @@
 > 제네릭 프로그래밍은 여러가지 유용한 소프트웨어 컴포넌트들을 체계적으로 융합하는 방법을 연구하는 것으로 그 목적은 알고리즘, 데이터 구조, 메모리 할당 > 메커니즘, 그리고 기타 여러 소프트웨어적인 장치들을 발전시켜 이들의 재사용성, 모듈화, 사용 편이성을 보다 높은 수준으로 끌어올리고자 하는 것이다.  
 > [제네릭 프로그래밍 - 위키백과](https://ko.wikipedia.org/wiki/%EC%A0%9C%EB%84%A4%EB%A6%AD_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D)
 
+# 특징
+
 ~~~java
 class EmployeeInfo{
     public int rank;
@@ -52,6 +54,8 @@ public class GenericDemo {
 }
 ~~~
 
+# 생략
+
 제네릭은 생략 가능하다. 아래 두 개의 코드가 있다. 이 코드들은 정확히 동일하게 동작한다. e와 i의 데이터 타입을 알고 있기 때문이다.
 
 ~~~java
@@ -60,6 +64,8 @@ Integer i = new Integer(10);
 Person<EmployeeInfo, Integer> p1 = new Person<EmployeeInfo, Integer>(e, i);
 Person p2 = new Person(e, i);
 ~~~
+
+# 제한
 
 제네릭으로 올 수 있는 데이터 타입을 특정 클래스의 자식으로 제한할 수 있다.
 
