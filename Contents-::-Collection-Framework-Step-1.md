@@ -122,12 +122,12 @@ public class SetDemo {
         C.add(1);
         C.add(2);
          
-        System.out.println(A.containsAll(B)); // false
-        System.out.println(A.containsAll(C)); // true
+        //System.out.println(A.containsAll(B)); // false
+        //System.out.println(A.containsAll(C)); // true
          
         //A.addAll(B);
         //A.retainAll(B);
-        //A.removeAll(B);
+        A.removeAll(B);
          
         Iterator hi = A.iterator();
         while(hi.hasNext()){
@@ -140,7 +140,11 @@ public class SetDemo {
 
 결과를 예측해보자.
 ~~~bash
-
+false
+true
+1,2,3,4,5
+3
+1,2
 ~~~
 
 # Map
